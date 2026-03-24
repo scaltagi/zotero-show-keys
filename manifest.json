@@ -1,0 +1,15 @@
+{
+    "manifest_version": 2,
+    "name": "Show Zotero Keys",
+    "version": "1.1.1",
+    "description": "Displays internal Zotero item keys in the items list, item detail pane, and clipboard via right-click.",
+    "author": "Sergio Caltagirone",
+    "applications": {
+        "zotero": {
+            "id": "show-keys@cyberresearch.org",
+            "update_url": "https://raw.githubusercontent.com/sroberts/cti-library/main/zotero-show-keys/updates.json",
+            "strict_min_version": "6.999",
+            "strict_max_version": "9.*"
+        }
+    }
+}
