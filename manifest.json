@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
     "name": "Show Zotero Keys",
-    "version": "1.1.1",
+    "version": "1.1.0",
     "description": "Displays internal Zotero item keys in the items list, item detail pane, and clipboard via right-click.",
     "author": "Sergio Caltagirone",
     "applications": {

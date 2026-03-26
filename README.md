@@ -1,25 +1,45 @@
-# zotero-show-keys - A Zotero Plugin
+# Show Zotero Keys
 
-Zotero maintains unique 8-character key identifiers within its database. These are not normally visible to the user nor discoverable outside of a file system or URL analysis. This plugin shows the internal Zotero key identifiers in the user interface.
+A lightweight Zotero plugin that exposes internal 8-character key identifiers in the user interface. These keys are normally hidden from users but are useful for scripting, API access, and cross-referencing items and collections.
 
-## How to Use Zotero Show Keys Plugin
-
-### How to Install
-
-Download .xpi file and in Zotero go to Tools > Plugins > Settings > Add Install Plugin From File - select the downloaded xpi file
+## Features
 
 ### Zotero Keys in Columns
 
-When installed, the plugin allows the user to add the Zotero Key as a column in the item list.  To turn this on, edit the columns by clicking on the column header, in the menu go to More Columns and select Zotero Key
+Add "Zotero Key" as a sortable column in the item list. To enable, click the column header, go to **More Columns**, and select **Zotero Key**.
 
 ### Zotero Keys in Item Details
 
-When installed, the plugin adds the Zotero Key to the details pane of every item selected.  The field is uneditable so as to protect this key from being changed accidently.
+Displays the Zotero Key in the details pane of every selected item. The field is read-only to prevent accidental changes.
 
-### Copy Zotero Key to Clipboard
+### Copy Item Key to Clipboard
 
-When installed, right click on any item in the Zotero list and select "Copy Zotero Key" which will copy the Zotero Key to the clipboard.
+Right-click any item (or multiple items) in the item list and select **"Copy Zotero Key"** to copy the key(s) to the clipboard.
 
-## Versions
+### Copy Collection Key to Clipboard
 
-1.0.0 - Initial Release
+Right-click any collection or subcollection in the library tree and select **"Copy Collection Key"** to see the key and copy it to the clipboard.
+
+## Installation
+
+1. Download the latest `.xpi` file from the [Releases](https://github.com/scaltagi/zotero-show-keys/releases) page.
+2. In Zotero, go to **Tools → Add-ons → ⚙️ → Install Add-on From File**.
+3. Select the downloaded `.xpi` file.
+
+## Compatibility
+
+- Zotero 7+
+
+## Changelog
+
+### 1.1.0
+
+- Added right-click "Copy Collection Key" option for collections and subcollections, displaying the key in the menu label
+
+### 1.0.0
+
+- Initial release with item key column, item detail pane row, and item right-click copy
+
+## License
+
+MIT

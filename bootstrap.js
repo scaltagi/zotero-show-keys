@@ -120,6 +120,47 @@ async function _registerAll(window) {
     } catch (e) {
         log("context menu FAILED: " + e);
     }
+
+    // ── Feature 4: Right-click "Copy Collection Key [KEY]" on collections ──
+    try {
+        var doc = window.document;
+        doc.getElementById("show-keys-collection-separator")?.remove();
+        doc.getElementById("show-keys-copy-collection-key-menuitem")?.remove();
+
+        var collMenu = doc.getElementById("zotero-collectionmenu");
+        if (collMenu) {
+            var collSep = doc.createXULElement("menuseparator");
+            collSep.id = "show-keys-collection-separator";
+            collMenu.appendChild(collSep);
+
+            var collMenuItem = doc.createXULElement("menuitem");
+            collMenuItem.id = "show-keys-copy-collection-key-menuitem";
+            collMenuItem.setAttribute("label", "Copy Collection Key");
+
+            // Update label with actual key when menu opens
+            collMenu.addEventListener("popupshowing", () => {
+                var collection = window.ZoteroPane.getSelectedCollection();
+                if (collection) {
+                    collMenuItem.setAttribute("label",
+                        "Copy Collection Key " + collection.key);
+                } else {
+                    collMenuItem.setAttribute("label", "Copy Collection Key");
+                }
+            });
+
+            collMenuItem.addEventListener("command", () => {
+                var collection = window.ZoteroPane.getSelectedCollection();
+                if (!collection) return;
+                var ch = Components.classes["@mozilla.org/widget/clipboardhelper;1"]
+                    ?.getService(Components.interfaces.nsIClipboardHelper);
+                if (ch) ch.copyString(collection.key);
+            });
+            collMenu.appendChild(collMenuItem);
+            log("collection context menu OK");
+        }
+    } catch (e) {
+        log("collection context menu FAILED: " + e);
+    }
 }
 
 function onMainWindowUnload({ window }) {
@@ -131,6 +172,8 @@ function onMainWindowUnload({ window }) {
         var doc = window.document;
         doc.getElementById("show-keys-separator")?.remove();
         doc.getElementById("show-keys-copy-key-menuitem")?.remove();
+        doc.getElementById("show-keys-collection-separator")?.remove();
+        doc.getElementById("show-keys-copy-collection-key-menuitem")?.remove();
         doc.querySelector('[href="show-keys.ftl"]')?.remove();
     } catch (e) {}
     _initialized = false;
