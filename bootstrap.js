@@ -106,6 +106,18 @@ async function _registerAll(window) {
             var menuitem = doc.createXULElement("menuitem");
             menuitem.id = "show-keys-copy-key-menuitem";
             menuitem.setAttribute("label", "Copy Zotero Key");
+
+            // Update label with actual key when menu opens
+            menu.addEventListener("popupshowing", () => {
+                var items = window.ZoteroPane.getSelectedItems();
+                if (items && items.length === 1) {
+                    menuitem.setAttribute("label",
+                        "Copy Zotero Key " + items[0].key);
+                } else {
+                    menuitem.setAttribute("label", "Copy Zotero Key");
+                }
+            });
+
             menuitem.addEventListener("command", () => {
                 var items = window.ZoteroPane.getSelectedItems();
                 if (!items || items.length === 0) return;
